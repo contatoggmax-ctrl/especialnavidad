@@ -81,11 +81,11 @@
       min-height: 100dvh;
       max-width: 440px;
       margin: 0 auto;
-      padding: max(10px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       text-align: center;
       gap: 10px;
     }
@@ -133,14 +133,14 @@
       display: block;
     }
 
-    /* Card 100% branco limpo com sombra suave (congruente com a loja) */
+    /* Card 100% branco limpo compactado (~15% menor) */
     .product {
       position: relative;
       width: 100%;
       background: #ffffff;
       color: var(--ink);
       border-radius: 16px;
-      padding: 14px 15px 14px;
+      padding: 10px 14px 10px;
       box-shadow: 0 20px 48px rgba(0, 0, 0, .38);
       display: block;
     }
@@ -152,7 +152,7 @@
     }
 
     .p-img-wrap img {
-      width: min(58vw, 212px);
+      width: min(48vw, 176px);
       aspect-ratio: 1 / 1;
       object-fit: contain;
       display: block;
@@ -257,40 +257,40 @@
     }
 
     .p-brand {
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: .05em;
-      margin-top: 6px;
-    }
-
-    .p-name {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.28;
+      letter-spacing: .06em;
       margin-top: 2px;
     }
 
-    /* Bloco de preço espelhando o Buybox e o Carrinho da loja */
+    .p-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.22;
+      margin-top: 1px;
+    }
+
+    /* Bloco de preço aproximado do título */
     .price-block {
-      margin-top: 8px;
+      margin-top: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
     }
 
     .price-main-row {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
     }
 
     .p-price {
-      font-size: clamp(34px, 10.8vw, 42px);
+      font-size: clamp(32px, 10vw, 38px);
       font-weight: 800;
       line-height: 1;
       letter-spacing: -.025em;
@@ -301,15 +301,15 @@
     .p-disc-tag {
       background: var(--brand-red);
       color: #ffffff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 5px;
       line-height: 1.1;
     }
 
     .p-old {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--muted);
       text-decoration: line-through;
@@ -320,9 +320,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px 10px;
-      margin-top: 4px;
-      font-size: 13px;
+      gap: 6px 8px;
+      margin-top: 2px;
+      font-size: 12.5px;
     }
 
     .save-text {
@@ -339,27 +339,27 @@
       font-weight: 600;
     }
 
-    /* Card interno do brinde limpo (mesmo estilo cinza-claro da loja) */
+    /* Caixa enxuta do brinde na base do card branco */
     .gift-hook {
-      margin-top: 10px;
-      padding: 9px 11px;
-      border-radius: 10px;
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
       background: #f8f9fa;
       border: 1px solid var(--border);
       border-left: 3px solid var(--brand-red);
       color: var(--ink);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      line-height: 1.25;
+      gap: 7px;
+      line-height: 1.2;
     }
 
     .gift-hook-svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
@@ -368,9 +368,32 @@
       font-weight: 800;
     }
 
-    /* CTA — único ponto verde de ação na tela */
+    /* Barra fina de urgência + CTA */
     .cta-wrap {
       width: 100%;
+    }
+
+    .urgency-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      padding: 5px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .28);
+      border: 1px solid rgba(255, 255, 255, .14);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .95);
+      white-space: nowrap;
+    }
+
+    .urgency-bar b {
+      color: var(--yellow);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
 
     .cta {
@@ -545,10 +568,14 @@ src="https://www.facebook.com/tr?id=1469140445332966&ev=PageView&noscript=1"
     </a>
 
     <div class="cta-wrap">
+      <div class="urgency-bar">
+        <span>⏳ Oferta y regalo reservados por:</span>
+        <b id="reserve-timer">14:59</b>
+      </div>
       <a class="cta" id="cta" href="https://cybereasyday.onrender.com/product.html?id=set-taladro-percutor-total&promo=navidad81">
         ¡Quiero mi kit + regalo gratis! →
       </a>
-      <p class="stock">¡Últimas <b>3 unidades</b> disponibles hoy!</p>
+      <p class="stock">🔥 <b>¡Últimas unidades disponibles hoy!</b></p>
       <ul class="trust">
         <li>
           <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -559,11 +586,6 @@ src="https://www.facebook.com/tr?id=1469140445332966&ev=PageView&noscript=1"
           <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" />
           </svg> Garantía oficial
-        </li>
-        <li>
-          <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" />
-          </svg> Hasta 6 cuotas sin interés
         </li>
       </ul>
     </div>
@@ -582,6 +604,29 @@ src="https://www.facebook.com/tr?id=1469140445332966&ev=PageView&noscript=1"
           try { if (typeof fbq === 'function') fbq('trackCustom', 'PrePageClick', { discount: 81 }); } catch (e) {}
         });
       });
+
+      var TIMER_KEY = 'prepageReserveEnd_v1';
+      var DURATION = 15 * 60 * 1000;
+      var end = 0;
+      try { end = parseInt(localStorage.getItem(TIMER_KEY) || '0', 10); } catch (e) {}
+      if (!end || end <= Date.now()) {
+        end = Date.now() + DURATION;
+        try { localStorage.setItem(TIMER_KEY, String(end)); } catch (e) {}
+      }
+      var timerEl = document.getElementById('reserve-timer');
+      function tick() {
+        var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
+        if (left === 0) {
+          end = Date.now() + DURATION;
+          try { localStorage.setItem(TIMER_KEY, String(end)); } catch (e) {}
+          left = DURATION / 1000;
+        }
+        var m = String(Math.floor(left / 60)).padStart(2, '0');
+        var sc = String(left % 60).padStart(2, '0');
+        timerEl.textContent = m + ':' + sc;
+      }
+      tick();
+      setInterval(tick, 1000);
 
       var snow = document.getElementById('snow');
       for (var s = 0; s < 14; s++) {
