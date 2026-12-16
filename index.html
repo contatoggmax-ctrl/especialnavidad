@@ -197,6 +197,74 @@
       margin-top: 2px;
     }
 
+    /* Selo de Presente Secreto no canto inferior direito da foto */
+    .gift-stamp {
+      position: absolute;
+      bottom: 0;
+      right: -2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .28));
+      animation: giftFloat 2s ease-in-out infinite;
+    }
+
+    .gift-stamp-box {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffbeb 0%, #fde68a 65%, #f59e0b 100%);
+      border: 2.5px solid #d90026;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-stamp-box svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .gift-stamp-q {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      color: var(--gold);
+      border: 2px solid #fff;
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-stamp-tag {
+      margin-top: -7px;
+      background: linear-gradient(90deg, #b8001f, #e4002b);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) rotate(3deg); }
+      50% { transform: translateY(-4px) rotate(-2deg); }
+    }
+
     .p-name {
       font-size: 14.5px;
       font-weight: 800;
@@ -304,16 +372,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
       height: 58px;
+      padding: 0 12px;
       border-radius: 14px;
       background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
       color: #fff;
-      font-size: 17.5px;
+      font-size: clamp(14.5px, 4.3vw, 17px);
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: .02em;
+      letter-spacing: .015em;
+      white-space: nowrap;
       box-shadow: 0 10px 26px rgba(0, 0, 0, .34), inset 0 2px 0 rgba(255, 255, 255, .35), 0 0 0 3px rgba(255, 255, 255, .92);
       animation: pulse 1.5s ease-in-out infinite;
     }
@@ -368,11 +438,15 @@
       .p-img-wrap img { width: min(38vw, 138px); }
       .off-stamp { width: 56px; height: 56px; }
       .off-stamp b { font-size: 18px; }
+      .gift-stamp-box { width: 46px; height: 46px; }
+      .gift-stamp-box svg { width: 32px; height: 32px; }
+      .gift-stamp-q { width: 18px; height: 18px; font-size: 11px; }
+      .gift-stamp-tag { font-size: 9px; padding: 2px 7px; }
       .p-name { font-size: 13px; }
       .p-price { font-size: 34px; }
       .save { font-size: 13px; padding: 3px 10px; }
       .gift-hook { margin-top: 7px; padding: 6px 8px; font-size: 11.5px; }
-      .cta { height: 52px; font-size: 15.5px; }
+      .cta { height: 52px; font-size: clamp(13.5px, 4.1vw, 15.5px); }
       .stock { margin-top: 5px; font-size: 11.5px; }
     }
 
@@ -417,6 +491,20 @@ src="https://www.facebook.com/tr?id=1469140445332966&ev=PageView&noscript=1"
       <div class="p-img-wrap">
         <span class="off-stamp" aria-hidden="true"><b>-81%</b><small>OFF</small></span>
         <img src="images/easy/taladro/1.jpg" alt="Set Taladro Percutor 20V Brushless 166 Piezas con Maletín" width="215" height="215" />
+        <span class="gift-stamp" aria-hidden="true">
+          <span class="gift-stamp-box">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="11" y="26" width="42" height="29" rx="4" fill="#D90026"/>
+              <rect x="27" y="26" width="10" height="29" fill="#FFD400"/>
+              <rect x="8" y="18" width="48" height="9" rx="3" fill="#FF1E42"/>
+              <rect x="27" y="18" width="10" height="9" fill="#FFE666"/>
+              <path d="M32 18C23 8 14 11 18 17.5C21 19.5 28 18.5 32 18Z" fill="#FFD400"/>
+              <path d="M32 18C41 8 50 11 46 17.5C43 19.5 36 18.5 32 18Z" fill="#FFC400"/>
+            </svg>
+            <span class="gift-stamp-q">?</span>
+          </span>
+          <span class="gift-stamp-tag">+ REGALO</span>
+        </span>
       </div>
       <p class="p-name">Set Taladro Percutor 20V 66Nm Brushless + Herramientas Manuales — 166 Piezas con Maletín</p>
 
@@ -438,7 +526,7 @@ src="https://www.facebook.com/tr?id=1469140445332966&ev=PageView&noscript=1"
 
     <div class="cta-wrap">
       <a class="cta" id="cta" href="https://cybereasyday.onrender.com/product.html?id=set-taladro-percutor-total&promo=navidad81">
-        ¡Ver oferta y abrir regalo! →
+        ¡Quiero mi kit + regalo gratis! →
       </a>
       <p class="stock">🔥 ¡Últimas <b>3 unidades</b> disponibles hoy!</p>
       <ul class="trust">
